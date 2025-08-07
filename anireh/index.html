@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <style id="app-style">
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #f8f8f8;
+            --accent-color: #cc9933;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #333;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .university-header {
+            background-color: var(--primary-color);
+        }
+        
+        .university-logo {
+            max-height: 60px;
+        }
+        
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -3px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://cdn.pixabay.com/photo/2015/07/31/11/45/library-869061_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .programme-card {
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .programme-card img {
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 8px;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .login-form input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(204, 153, 51, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #004c99;
+        }
+
+        .results-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="university-header text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+            <div class="flex items-center">
+                <img src="https://cdn.pixabay.com/photo/2017/01/31/13/14/animal-2023924_640.png" alt="University Logo" class="university-logo mr-3">
+                <div>
+                    <h1 class="text-xl font-bold md:text-2xl">Global University</h1>
+                    <p class="text-xs md:text-sm text-gray-200">Excellence in Education</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-6">
+                <a href="#admissions" class="nav-link text-white hover:text-gray-200">Admissions</a>
+                <a href="#programmes" class="nav-link text-white hover:text-gray-200">Programmes</a>
+                <a href="#results" class="nav-link text-white hover:text-gray-200">Results</a>
+                <a href="#about" class="nav-link text-white hover:text-gray-200">About Us</a>
+            </nav>
+            
+            <button class="md:hidden focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden px-4 py-2 bg-blue-900">
+            <a href="#admissions" class="block py-2 text-white">Admissions</a>
+            <a href="#programmes" class="block py-2 text-white">Programmes</a>
+            <a href="#results" class="block py-2 text-white">Results</a>
+            <a href="#about" class="block py-2 text-white">About Us</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to Global University</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Where knowledge meets opportunity. Discover a world-class education experience.</p>
+            <a href="#admissions" class="bg-white text-blue-900 font-bold px-8 py-3 rounded-full inline-block hover:bg-blue-100 transition duration-300">Apply Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Left Column: Login Form -->
+                <div class="md:col-span-1">
+                    <div class="bg-white rounded-lg shadow-lg p-6 login-form">
+                        <h2 class="text-2xl font-bold mb-6 text-center">Student Portal Login</h2>
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label for="studentId" class="block text-gray-700 mb-2">Email/Student ID</label>
+                                <input type="text" id="studentId" class="w-full px-4 py-2 border rounded-lg focus:outline-none" placeholder="Enter your ID or email">
+                            </div>
+                            <div class="mb-6">
+                                <label for="password" class="block text-gray-700 mb-2">Password</label>
+                                <input type="password" id="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none" placeholder="Enter your password">
+                                <a href="javascript:void(0)" class="text-sm text-blue-600 hover:underline block mt-2">Forgot password?</a>
+                            </div>
+                            <button type="button" id="loginButton" class="w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800 transition duration-300">Login</button>
+                        </form>
+                        <div id="loggedInState" class="hidden">
+                            <p class="text-lg text-center mb-4">Welcome, <span id="studentName">Student</span>!</p>
+                            <p class="text-center mb-6">You are logged into the Student Portal</p>
+                            <button id="logoutButton" class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition duration-300">Logout</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6 mt-8">
+                        <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="javascript:void(0)" class="text-blue-700 hover:underline flex items-center"><i class="fas fa-calendar-alt mr-2"></i> Academic Calendar</a></li>
+                            <li><a href="javascript:void(0)" class="text-blue-700 hover:underline flex items-center"><i class="fas fa-book mr-2"></i> Course Catalog</a></li>
+                            <li><a href="javascript:void(0)" class="text-blue-700 hover:underline flex items-center"><i class="fas fa-graduation-cap mr-2"></i> Graduation Information</a></li>
+                            <li><a href="javascript:void(0)" class="text-blue-700 hover:underline flex items-center"><i class="fas fa-question-circle mr-2"></i> Student Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Highlights Carousel -->
+                <div class="md:col-span-2">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="swiper mySwiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://cdn.pixabay.com/photo/2018/01/17/07/06/laptop-3087585_1280.jpg" alt="Campus Life" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-2xl font-bold mb-2">Upcoming Admissions</h3>
+                                        <p class="text-gray-700">Applications for the 2025-2026 academic year are now open. Apply before the deadline to secure your spot!</p>
+                                        <a href="#admissions" class="inline-block mt-4 text-blue-700 font-semibold hover:underline">Learn More</a>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://cdn.pixabay.com/photo/2017/09/08/00/37/education-2727716_1280.jpg" alt="Students" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-2xl font-bold mb-2">Featured Programmes</h3>
+                                        <p class="text-gray-700">Discover our newly launched programmes in Artificial Intelligence, Sustainable Development, and Digital Marketing.</p>
+                                        <a href="#programmes" class="inline-block mt-4 text-blue-700 font-semibold hover:underline">Explore Programmes</a>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://cdn.pixabay.com/photo/2016/11/14/05/15/academic-1822682_1280.jpg" alt="Graduation" class="w-full h-64 object-cover">
+                                    <div class="p-6">
+                                        <h3 class="text-2xl font-bold mb-2">Our Heritage</h3>
+                                        <p class="text-gray-700">Founded in 1985, Global University has evolved into one of the leading educational institutions with a rich history of excellence.</p>
+                                        <a href="#about" class="inline-block mt-4 text-blue-700 font-semibold hover:underline">Our Story</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-blue-50 rounded-lg p-6 border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold mb-2">Announcement</h3>
+                        <p class="text-gray-700">The university will be hosting an International Conference on Educational Innovation from July 15-17, 2025. Registration is now open for all students and faculty members.</p>
+                        <a href="javascript:void(0)" class="inline-block mt-4 text-blue-700 font-semibold hover:underline">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admissions Section -->
+        <section id="admissions" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-2 text-center">Admissions</h2>
+                <p class="text-gray-600 mb-12 text-center max-w-2xl mx-auto">Join our diverse community of learners and embark on a journey of academic excellence and personal growth.</p>
+                
+                <div class="flex justify-end mb-4">
+                    <div class="flex items-center">
+                        <span class="mr-2 text-sm text-gray-600">Admission Alerts</span>
+                        <label class="switch relative inline-block w-12 h-6">
+                            <input type="checkbox" id="admissionAlerts" class="opacity-0 w-0 h-0">
+                            <span class="slider absolute cursor-pointer top-0 left-0 right-0 bottom-0 bg-gray-300 transition-colors duration-300 rounded-full before:absolute before:h-4 before:w-4 before:left-1 before:bottom-1 before:bg-white before:transition-transform before:duration-300 before:rounded-full"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold mb-6">Admission Schedule</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-900 text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                    <i class="fas fa-user-graduate text-xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold">Regular Programmes</h4>
+                            </div>
+                            <div class="timeline-item pl-6 mb-4">
+                                <p class="font-semibold">Application Opens</p>
+                                <p class="text-gray-600">January 15, 2026</p>
+                            </div>
+                            <div class="timeline-item pl-6 mb-4">
+                                <p class="font-semibold">Application Deadline</p>
+                                <p class="text-gray-600">March 31, 2026</p>
+                            </div>
+                            <div class="timeline-item pl-6">
+                                <p class="font-semibold">Admission Results</p>
+                                <p class="text-gray-600">May 15, 2026</p>
+                            </div>
+                            <a href="javascript:void(0)" class="block mt-6 text-blue-700 font-semibold hover:underline">Apply Now</a>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-900 text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold">Part-time Programmes</h4>
+                            </div>
+                            <div class="timeline-item pl-6 mb-4">
+                                <p class="font-semibold">Application Opens</p>
+                                <p class="text-gray-600">February 1, 2026</p>
+                            </div>
+                            <div class="timeline-item pl-6 mb-4">
+                                <p class="font-semibold">Application Deadline</p>
+                                <p class="text-gray-600">April 15, 2026</p>
+                            </div>
+                            <div class="timeline-item pl-6">
+                                <p class="font-semibold">Admission Results</p>
+                                <p class="text-gray-600">May 30, 2026</p>
+                            </div>
+                            <a href="javascript:void(0)" class="block mt-6 text-blue-700 font-semibold hover:underline">Apply Now</a>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-900 text-white rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                    <i class="fas fa-microscope text-xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold">Postgraduate Programmes</h4>
+                            </div>
+                            <div class="timeline-item pl-6 mb-4">
+                                <p class="font-semibold">Application Opens</p>
+                                <p class="text-gray-600">December 1, 2025</p>
+                            </div>
+                            <div class="timeline-item pl-6 mb-4">
+                                <p class="font-semibold">Application Deadline</p>
+                                <p class="text-gray-600">February 28, 2026</p>
+                            </div>
+                            <div class="timeline-item pl-6">
+                                <p class="font-semibold">Admission Results</p>
+                                <p class="text-gray-600">April 30, 2026</p>
+                            </div>
+                            <a href="javascript:void(0)" class="block mt-6 text-blue-700 font-semibold hover:underline">Apply Now</a>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-6">Admission Announcements</h3>
+                    <div id="admissionAnnouncements" class="space-y-4">
+                        <div class="flex items-start border-l-4 border-blue-500 pl-4">
+                            <div class="flex-grow">
+                                <h4 class="font-semibold">Entrance Examination Update</h4>
+                                <p class="text-gray-600">All entrance examinations will be conducted online this year. Practice tests are now available on our portal.</p>
+                                <p class="text-sm text-gray-500">Posted: June 5, 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start border-l-4 border-green-500 pl-4">
+                            <div class="flex-grow">
+                                <h4 class="font-semibold">Scholarship Applications Open</h4>
+                                <p class="text-gray-600">Merit-based scholarships are now available for all incoming freshmen. Application deadline is April 15, 2026.</p>
+                                <p class="text-sm text-gray-500">Posted: May 28, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programmes Section -->
+        <section id="programmes" class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-2 text-center">Our Programmes</h2>
+                <p class="text-gray-600 mb-12 text-center max-w-2xl mx-auto">Discover a wide range of undergraduate and postgraduate programmes designed to prepare you for success in your chosen field.</p>
+                
+                <div class="flex flex-wrap mb-8 gap-4">
+                    <button class="programme-filter-btn bg-blue-900 text-white px-4 py-2 rounded-full">All Programmes</button>
+                    <button class="programme-filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-full hover:bg-gray-300">Undergraduate</button>
+                    <button class="programme-filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-full hover:bg-gray-300">Postgraduate</button>
+                    <button class="programme-filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-full hover:bg-gray-300">Part-time</button>
+                    <button class="programme-filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-full hover:bg-gray-300">Online</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="programme-card shadow-lg">
+                        <img src="https://cdn.pixabay.com/photo/2018/01/17/20/22/analytics-3088958_1280.jpg" alt="Business Administration" class="w-full">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Undergraduate</span>
+                            <h3 class="text-xl font-bold mt-2">Bachelor of Business Administration</h3>
+                            <p class="text-gray-600 mt-2">A comprehensive program that covers all aspects of business management, economics, and entrepreneurship.</p>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-gray-500">Duration: 4 Years</span>
+                                <button class="text-blue-700 hover:underline programme-details-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="programme-card shadow-lg">
+                        <img src="https://cdn.pixabay.com/photo/2019/04/29/07/04/software-development-4165307_1280.jpg" alt="Computer Science" class="w-full">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Undergraduate</span>
+                            <h3 class="text-xl font-bold mt-2">Bachelor of Computer Science</h3>
+                            <p class="text-gray-600 mt-2">Learn programming, algorithms, artificial intelligence, and software development principles.</p>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-gray-500">Duration: 4 Years</span>
+                                <button class="text-blue-700 hover:underline programme-details-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="programme-card shadow-lg">
+                        <img src="https://cdn.pixabay.com/photo/2017/01/29/13/20/mobile-devices-2017978_1280.jpg" alt="Digital Marketing" class="w-full">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-1 rounded-full">Postgraduate</span>
+                            <h3 class="text-xl font-bold mt-2">Master of Digital Marketing</h3>
+                            <p class="text-gray-600 mt-2">Advanced strategies for digital marketing, social media management, and analytics.</p>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-gray-500">Duration: 2 Years</span>
+                                <button class="text-blue-700 hover:underline programme-details-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="programme-card shadow-lg">
+                        <img src="https://cdn.pixabay.com/photo/2018/07/15/10/44/dna-3539309_1280.jpg" alt="Biotechnology" class="w-full">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-1 rounded-full">Postgraduate</span>
+                            <h3 class="text-xl font-bold mt-2">Master of Science in Biotechnology</h3>
+                            <p class="text-gray-600 mt-2">Advanced research and applications in genetic engineering, pharmaceuticals, and agriculture.</p>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-gray-500">Duration: 2 Years</span>
+                                <button class="text-blue-700 hover:underline programme-details-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="programme-card shadow-lg">
+                        <img src="https://cdn.pixabay.com/photo/2017/08/06/09/52/study-2590997_1280.jpg" alt="Psychology" class="w-full">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold bg-orange-100 text-orange-800 px-2 py-1 rounded-full">Part-time</span>
+                            <h3 class="text-xl font-bold mt-2">Bachelor of Psychology</h3>
+                            <p class="text-gray-600 mt-2">Study human behavior, mental processes, and therapeutic approaches in a flexible schedule.</p>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-gray-500">Duration: 5 Years</span>
+                                <button class="text-blue-700 hover:underline programme-details-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="programme-card shadow-lg">
+                        <img src="https://cdn.pixabay.com/photo/2015/07/28/22/05/child-865116_1280.jpg" alt="Education" class="w-full">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Online</span>
+                            <h3 class="text-xl font-bold mt-2">Master of Education</h3>
+                            <p class="text-gray-600 mt-2">Advanced teaching methodologies, curriculum development, and educational leadership.</p>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-gray-500">Duration: 2 Years</span>
+                                <button class="text-blue-700 hover:underline programme-details-btn">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button id="loadMoreProgrammes" class="bg-blue-900 text-white px-8 py-3 rounded-full hover:bg-blue-800 transition duration-300">Load More Programmes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-2 text-center">Student Results</h2>
+                <p class="text-gray-600 mb-12 text-center max-w-2xl mx-auto">Access your academic performance and track your progress throughout your educational journey.</p>
+                
+                <div id="resultsContent" class="bg-white rounded-lg shadow-lg p-8">
+                    <div id="resultsLoginPrompt">
+                        <div class="text-center py-12">
+                            <div class="inline-block p-4 rounded-full bg-gray-200 mb-4">
+                                <i class="fas fa-lock text-4xl text-gray-500"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Login Required</h3>
+                            <p class="text-gray-600 mb-6">Please login to view your academic results.</p>
+                            <a href="#" class="bg-blue-900 text-white px-6 py-2 rounded-full hover:bg-blue-800 transition duration-300 scroll-to-login">Login Now</a>
+                        </div>
+                    </div>
+                    
+                    <div id="resultsData" class="hidden">
+                        <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                            <h3 class="text-2xl font-bold">Academic Results</h3>
+                            <div class="flex items-center space-x-4">
+                                <div>
+                                    <label for="semesterFilter" class="block text-sm font-medium text-gray-700 mb-1">Semester</label>
+                                    <select id="semesterFilter" class="border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="all">All Semesters</option>
+                                        <option value="fall2024">Fall 2024</option>
+                                        <option value="spring2024">Spring 2024</option>
+                                        <option value="fall2023">Fall 2023</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="courseSearch" class="block text-sm font-medium text-gray-700 mb-1">Search Course</label>
+                                    <input type="text" id="courseSearch" class="border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter course name">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="results-table w-full border-collapse">
+                                <thead>
+                                    <tr>
+                                        <th class="py-3 px-4 text-left">Course Code</th>
+                                        <th class="py-3 px-4 text-left">Course Title</th>
+                                        <th class="py-3 px-4 text-center">Credit Hours</th>
+                                        <th class="py-3 px-4 text-center">Grade</th>
+                                        <th class="py-3 px-4 text-center">Semester</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">CSC101</td>
+                                        <td class="py-3 px-4">Introduction to Computer Science</td>
+                                        <td class="py-3 px-4 text-center">3</td>
+                                        <td class="py-3 px-4 text-center font-semibold text-green-600">A</td>
+                                        <td class="py-3 px-4 text-center">Fall 2023</td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">MTH201</td>
+                                        <td class="py-3 px-4">Calculus I</td>
+                                        <td class="py-3 px-4 text-center">4</td>
+                                        <td class="py-3 px-4 text-center font-semibold text-green-600">B+</td>
+                                        <td class="py-3 px-4 text-center">Fall 2023</td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">ENG105</td>
+                                        <td class="py-3 px-4">Academic Writing</td>
+                                        <td class="py-3 px-4 text-center">3</td>
+                                        <td class="py-3 px-4 text-center font-semibold text-green-600">A-</td>
+                                        <td class="py-3 px-4 text-center">Fall 2023</td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">CSC202</td>
+                                        <td class="py-3 px-4">Data Structures and Algorithms</td>
+                                        <td class="py-3 px-4 text-center">4</td>
+                                        <td class="py-3 px-4 text-center font-semibold text-yellow-600">B</td>
+                                        <td class="py-3 px-4 text-center">Spring 2024</td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">PHY101</td>
+                                        <td class="py-3 px-4">Physics for Scientists</td>
+                                        <td class="py-3 px-4 text-center">4</td>
+                                        <td class="py-3 px-4 text-center font-semibold text-green-600">B+</td>
+                                        <td class="py-3 px-4 text-center">Spring 2024</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-semibold">Cumulative GPA</h4>
+                                    <p class="text-2xl font-bold text-blue-900">3.67</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Total Credits Earned</h4>
+                                    <p class="text-2xl font-bold text-blue-900">18</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Academic Standing</h4>
+                                    <p class="text-2xl font-bold text-green-600">Good Standing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-2 text-center">About Our University</h2>
+                <p class="text-gray-600 mb-12 text-center max-w-2xl mx-auto">Learn about our history, mission, and why we are one of the leading educational institutions in the country.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://cdn.pixabay.com/photo/2016/07/29/08/39/hall-1551586_1280.jpg" alt="University Campus" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Our Heritage</h3>
+                        <p class="text-gray-600 mb-4">Founded in 1985, Global University has evolved from a small college with just three departments to one of the most respected educational institutions in the country. Our commitment to excellence in teaching, research, and community service has remained unwavering throughout our history.</p>
+                        
+                        <h3 class="text-2xl font-bold mt-8 mb-4">Our Mission</h3>
+                        <p class="text-gray-600 mb-4">Our mission is to provide high-quality education that prepares students for leadership and service in a diverse and global society. We strive to foster critical thinking, creativity, ethical reasoning, and a lifelong love of learning.</p>
+                        
+                        <h3 class="text-2xl font-bold mt-8 mb-4">Our Values</h3>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div class="flex items-center">
+                                <div class="text-blue-900 mr-3"><i class="fas fa-star"></i></div>
+                                <span>Excellence</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-blue-900 mr-3"><i class="fas fa-lightbulb"></i></div>
+                                <span>Innovation</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-blue-900 mr-3"><i class="fas fa-handshake"></i></div>
+                                <span>Integrity</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-blue-900 mr-3"><i class="fas fa-globe"></i></div>
+                                <span>Diversity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold mb-6 text-center">Campus Locations</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="font-bold text-xl mb-2">Main Campus</h4>
+                            <p class="text-gray-600 mb-4">123 University Avenue<br>Metro City, State 12345</p>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>(123) 456-7890</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="font-bold text-xl mb-2">Downtown Center</h4>
+                            <p class="text-gray-600 mb-4">456 Business Road<br>Metro City, State 12345</p>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>(123) 456-7891</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h4 class="font-bold text-xl mb-2">Innovation Hub</h4>
+                            <p class="text-gray-600 mb-4">789 Technology Park<br>Tech City, State 54321</p>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>(123) 456-7892</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <h3 class="text-2xl font-bold mb-6">Contact Us</h3>
+                    <p class="text-gray-600 mb-6 max-w-xl mx-auto">Have questions about admissions, programs, or anything else? Our dedicated team is here to help.</p>
+                    <a href="mailto:info@globaluniversity.edu" class="text-blue-900 text-xl font-semibold hover:underline"><i class="fas fa-envelope mr-2"></i>info@globaluniversity.edu</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <img src="https://cdn.pixabay.com/photo/2017/01/31/13/14/animal-2023924_640.png" alt="University Logo" class="university-logo mb-4">
+                    <h3 class="text-xl font-bold mb-2">Global University</h3>
+                    <p class="text-gray-300 mb-4">Excellence in Education Since 1985</p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#admissions" class="text-gray-300 hover:text-white transition duration-300">Admissions</a></li>
+                        <li><a href="#programmes" class="text-gray-300 hover:text-white transition duration-300">Programmes</a></li>
+                        <li><a href="#results" class="text-gray-300 hover:text-white transition duration-300">Results</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition duration-300">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition duration-300">Academic Calendar</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition duration-300">Library</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition duration-300">Career Services</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition duration-300">Student Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <address class="not-italic text-gray-300 space-y-2">
+                        <p class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> 123 University Avenue, Metro City</p>
+                        <p class="flex items-center"><i class="fas fa-phone mr-2"></i> (123) 456-7890</p>
+                        <p class="flex items-center"><i class="fas fa-envelope mr-2"></i> info@globaluniversity.edu</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">© 2025 Global University. All rights reserved.</p>
+                <div class="mt-4 md:mt-0">
+                    <a href="javascript:void(0)" class="text-gray-400 hover:text-white mr-4">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="text-gray-400 hover:text-white mr-4">Terms of Service</a>
+                    <a href="javascript:void(0)" class="text-gray-400 hover:text-white">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script id="app-script">
+        // Initialize the Swiper carousel
+        const swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+        });
+        
+        // Mobile menu toggle
+        const menuButton = document.querySelector('.md\\:hidden.focus\\:outline-none');
+        const mobileMenu = document.querySelector('.hidden.md\\:hidden');
+        
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Login functionality
+        const loginForm = document.getElementById('loginForm');
+        const loggedInState = document.getElementById('loggedInState');
+        const loginButton = document.getElementById('loginButton');
+        const logoutButton = document.getElementById('logoutButton');
+        const studentNameElement = document.getElementById('studentName');
+        const resultsLoginPrompt = document.getElementById('resultsLoginPrompt');
+        const resultsData = document.getElementById('resultsData');
+        
+        // Check if user is already logged in (from localStorage)
+        const checkLoginStatus = () => {
+            const authToken = localStorage.getItem('authToken');
+            const studentName = localStorage.getItem('studentName');
+            
+            if (authToken && studentName) {
+                // User is logged in
+                loginForm.classList.add('hidden');
+                loggedInState.classList.remove('hidden');
+                studentNameElement.textContent = studentName;
+                
+                // Show results data
+                if (resultsLoginPrompt && resultsData) {
+                    resultsLoginPrompt.classList.add('hidden');
+                    resultsData.classList.remove('hidden');
+                }
+            }
+        };
+        
+        // Run on page load
+        checkLoginStatus();
+        
+        // Login button click handler
+        if (loginButton) {
+            loginButton.addEventListener('click', () => {
+                const studentId = document.getElementById('studentId').value;
+                const password = document.getElementById('password').value;
+                
+                if (studentId && password) {
+                    // For the prototype, we'll simulate a successful login
+                    // In the real implementation, this would make an API call
+                    
+                    // Store login info in localStorage
+                    localStorage.setItem('authToken', 'sample-auth-token-12345');
+                    localStorage.setItem('studentName', 'John Doe');
+                    
+                    // Update UI
+                    loginForm.classList.add('hidden');
+                    loggedInState.classList.remove('hidden');
+                    studentNameElement.textContent = 'John Doe';
+                    
+                    // Show results data
+                    if (resultsLoginPrompt && resultsData) {
+                        resultsLoginPrompt.classList.add('hidden');
+                        resultsData.classList.remove('hidden');
+                    }
+                } else {
+                    alert('Please enter both student ID and password');
+                }
+            });
+        }
+        
+        // Logout button click handler
+        if (logoutButton) {
+            logoutButton.addEventListener('click', () => {
+                // Clear localStorage
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('studentName');
+                
+                // Update UI
+                loginForm.classList.remove('hidden');
+                loggedInState.classList.add('hidden');
+                
+                // Hide results data
+                if (resultsLoginPrompt && resultsData) {
+                    resultsLoginPrompt.classList.remove('hidden');
+                    resultsData.classList.add('hidden');
+                }
+            });
+        }
+        
+        // Scroll to login when clicked
+        document.querySelectorAll('.scroll-to-login').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const loginSection = document.getElementById('loginForm');
+                loginSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Admission alerts toggle
+        const admissionAlertsToggle = document.getElementById('admissionAlerts');
+        
+        if (admissionAlertsToggle) {
+            // Check localStorage for preference
+            const alertsEnabled = localStorage.getItem('admissionAlertsOptIn') === 'true';
+            admissionAlertsToggle.checked = alertsEnabled;
+            
+            // Update localStorage when toggle changes
+            admissionAlertsToggle.addEventListener('change', () => {
+                localStorage.setItem('admissionAlertsOptIn', admissionAlertsToggle.checked);
+            });
+        }
+        
+        // Programme filter buttons
+        const programmeFilterBtns = document.querySelectorAll('.programme-filter-btn');
+        
+        programmeFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                programmeFilterBtns.forEach(b => {
+                    b.classList.remove('bg-blue-900', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-800');
+                });
+                
+                // Add active class to clicked button
+                btn.classList.remove('bg-gray-200', 'text-gray-800');
+                btn.classList.add('bg-blue-900', 'text-white');
+                
+                // In a real implementation, this would filter the programmes
+                // For the prototype, we'll keep showing all programmes
+            });
+        });
+        
+        // Programme details buttons
+        const programmeDetailsBtns = document.querySelectorAll('.programme-details-btn');
+        
+        programmeDetailsBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // For the prototype, we'll just alert a message
+                // In a real implementation, this would show a modal with programme details
+                alert("Programme details will be shown here. This feature will be implemented in the full version.");
+                
+                // Store the last viewed programme in localStorage
+                const programmeCard = e.target.closest('.programme-card');
+                const programmeName = programmeCard.querySelector('h3').textContent;
+                localStorage.setItem('lastViewedProgrammeId', programmeName);
+            });
+        });
+        
+        // Load more programmes button
+        const loadMoreProgrammesBtn = document.getElementById('loadMoreProgrammes');
+        
+        if (loadMoreProgrammesBtn) {
+            loadMoreProgrammesBtn.addEventListener('click', () => {
+                // For the prototype, we'll just alert a message
+                // In a real implementation, this would load more programmes from the API
+                alert("More programmes will be loaded here. This feature will be implemented in the full version.");
+            });
+        }
+        
+        // Results filtering
+        const semesterFilter = document.getElementById('semesterFilter');
+        const courseSearch = document.getElementById('courseSearch');
+        
+        if (semesterFilter) {
+            semesterFilter.addEventListener('change', () => {
+                // For the prototype, we'll just alert a message
+                // In a real implementation, this would filter the results table
+                const selectedSemester = semesterFilter.value;
+                console.log(`Filter by semester: ${selectedSemester}`);
+                // Future implementation will filter the table rows based on semester
+            });
+        }
+        
+        if (courseSearch) {
+            courseSearch.addEventListener('input', () => {
+                // For the prototype, we'll just log to console
+                // In a real implementation, this would filter the results table
+                const searchTerm = courseSearch.value;
+                console.log(`Search for course: ${searchTerm}`);
+                // Future implementation will filter the table rows based on search term
+            });
+        }
+    </script>
+</body>
+</html>
